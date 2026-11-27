@@ -6,7 +6,7 @@ The frontend for an MCA Data Structures and Algorithms group project. It lets a 
 delivery network (homes, railway stations, offices), enter tiffin orders and collectors, request route
 optimisation, and compare a naive plan with an optimised one.
 
-> **Scope:** this repository is the **frontend only** (React + Vite). The Express/SQLite backend and the
+> **Scope:** this repository is the **frontend only** (React + Vite). The Express backend, the Supabase database and the
 > core DSA work (graph, min-heap, Dijkstra, grouping, nearest-neighbour, 2-opt) are done by other team members.
 > Until the backend exists the app runs on built-in **mock services**.
 

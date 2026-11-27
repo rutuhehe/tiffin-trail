@@ -1,7 +1,7 @@
 import { USE_MOCK, request } from './api';
 import { mockDb } from './mockDb';
 
-// The database stores `blocked` as 0/1; the UI always uses a real boolean.
+// `blocked` may arrive as true/false or 0/1; the UI always uses a real boolean.
 const normalizeEdge = (edge) => ({ ...edge, blocked: Boolean(edge.blocked) });
 
 // ----- locations -----

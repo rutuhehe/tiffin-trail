@@ -1,6 +1,6 @@
 // In-memory "fake backend" used ONLY in mock mode (VITE_USE_MOCK=true).
 //
-// It stands in for the Express + SQLite backend so the UI can be demonstrated on its own.
+// It stands in for the Express + Supabase backend so the UI can be demonstrated on its own.
 // It performs plain CRUD and basic validation. It deliberately does NOT implement any
 // routing algorithm, so route optimisation is only available with the real backend.
 //

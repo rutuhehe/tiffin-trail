@@ -1,6 +1,7 @@
 # Tiffin Trail – Backend Integration Guide
 
-This document is the **API contract the frontend expects** from the Express + SQLite backend.
+This document is the **API contract the frontend expects** from the Express backend, which stores its data in **Supabase** (PostgreSQL). Supabase replaces the SQLite database in the system design.
+The frontend only calls the Express API; it never connects to Supabase directly. Keep the Supabase secret key on the backend only.
 Where the system design PDF is exact (endpoint names, table columns) the frontend follows it.
 Where the PDF is silent (JSON shapes, error format, extra endpoints) this file **proposes** a
 contract. Items marked **PROPOSED** need to be agreed with the backend team.
@@ -41,7 +42,7 @@ No component changes are needed. Each service file (`locationService.js`, `tiffi
 | IDs | Integers. The UI displays them as `T12` (tiffin) and `C3` (collector). |
 | Time | All durations are **whole minutes**. `deadline_min` and `arrival_min` are minutes after the run starts. |
 | Connections | Treated as **two-way** by the UI (an edge A–B can be used B→A). Tell the frontend if the graph is directed. |
-| `blocked` | May be `0/1` (SQLite) or `true/false`. The frontend converts to boolean. |
+| `blocked` | Send `true/false` (`0/1` also works). The frontend converts to boolean. |
 | Dates | ISO 8601 string, e.g. `"2026-11-23T10:05:00.000Z"`. |
 | Success codes | `200` for reads and updates, `201` for creates (either is accepted), `204` or `200` for deletes. |
 

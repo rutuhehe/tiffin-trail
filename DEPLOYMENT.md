@@ -55,12 +55,11 @@ Page refresh is handled by [vercel.json](vercel.json), which is already in the p
   (no trailing slash). Keep `http://localhost:5173` for local development. Vercel preview deployments use different
   addresses, so test with the production address unless the backend allows previews too.
 - **HTTPS:** the API must use `https://`.
-- **SQLite storage:** the database is a file, so it needs a disk that survives restarts and redeploys.
-  - Vercel's serverless functions do not keep local file changes, so do not rely on a SQLite file there.
-  - On Render, a web service loses local files on restart or redeploy unless a **persistent disk** is attached.
-    Check which plans currently offer one.
-  - If persistent storage is not available, one option for a demo is for the backend to fill the database at start-up.
-    Changes made on the site would still be lost on restart.
+- **Database (Supabase):** Supabase hosts the data, so the backend host does not need a persistent disk.
+  - Add the Supabase URL and secret (service role) key as environment variables **on the backend host only**.
+    Never put the secret key in the frontend, in a `VITE_` variable or in GitHub.
+  - Turn on Row Level Security for every table.
+  - An inactive free project may be paused, so check it before a demo.
 - **Slow first request:** some free plans put an idle server to sleep. Open the site a few minutes before a demo.
 - **No login:** the proposed API has no authentication. If it is public, anyone who finds it can change or delete data.
   Do not store real personal details.
