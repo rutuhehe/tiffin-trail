@@ -905,39 +905,6 @@ select {
   border-bottom: 1px solid var(--row-line);
   font-size: 0.86rem;
 }
-.steps {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.steps__item {
-  display: flex;
-  gap: 12px;
-}
-.steps__item p {
-  color: var(--muted);
-  font-size: 0.86rem;
-  margin: 3px 0 6px;
-}
-.steps__number {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--success-50);
-  color: var(--success-700);
-  font-weight: 700;
-}
-.steps__link {
-  font-size: 0.84rem;
-  font-weight: 600;
-  text-decoration: none;
-}
 
 /* ============ results ============ */
 .compare {
@@ -1192,20 +1159,8 @@ select {
 /* ============ hover lift ============ */
 .stat-card,
 .route-card,
-.steps__item {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
 .stat-card:hover,
 .route-card:not(.is-selected):hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow);
-}
-.steps__item {
-  padding: 12px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-}
-.steps__item:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow);
 }
@@ -1451,9 +1406,6 @@ select {
   .grid--4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .grid--routes,
   .grid--map {
     grid-template-columns: minmax(0, 1fr);
@@ -1500,8 +1452,7 @@ select {
 
 @media (max-width: 640px) {
   .grid--4,
-  .grid--6,
-  .steps {
+  .grid--6 {
     grid-template-columns: minmax(0, 1fr);
   }
   .grid--6 {
@@ -1532,9 +1483,6 @@ select {
   }
   .stat-card:hover,
   .route-card:hover,
-  .steps__item:hover {
-    transform: none !important;
-  }
   *,
   *::before,
   *::after {

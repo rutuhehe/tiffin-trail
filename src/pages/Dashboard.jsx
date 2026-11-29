@@ -6,14 +6,9 @@ import StatCard from '../components/common/StatCard';
 import EmptyState from '../components/common/EmptyState';
 import NetworkMap from '../components/map/NetworkMap';
 import MapLegend from '../components/map/MapLegend';
+import DeliveryScene from '../components/illustrations/DeliveryScene';
+import HowItWorks from '../components/dashboard/HowItWorks';
 import { formatDateTime, formatMinutes, formatPercent } from '../utils/format';
-
-const STEPS = [
-  { title: 'Add locations', text: 'Place homes, railway stations and offices on the network and connect them with travel times.', to: '/map-setup' },
-  { title: 'Create tiffin orders', text: 'Choose a pickup home, a destination office and a delivery deadline for each tiffin.', to: '/tiffin-orders' },
-  { title: 'Assign collectors', text: 'Add dabbawalas with a carrying capacity and a starting location.', to: '/collectors' },
-  { title: 'Optimise delivery routes', text: 'Run the optimiser and compare the naive plan with the optimised one.', to: '/route-results' },
-];
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -30,7 +25,7 @@ export default function Dashboard() {
 
   return (
     <PageLayout title="Tiffin Trail" description="Dabbawala Route Optimizer — Smarter Routes. Faster Deliveries.">
-      <section className="hero">
+      <section className="hero hero--scene">
         <div className="hero__text">
           <h2>Welcome to Tiffin Trail</h2>
           <p>
@@ -43,6 +38,7 @@ export default function Dashboard() {
             </Button>
           </div>
         </div>
+        <DeliveryScene />
       </section>
 
       <div className="grid grid--4">
@@ -118,25 +114,7 @@ export default function Dashboard() {
         </section>
       </div>
 
-      <section className="card">
-        <div className="card__header">
-          <h2>How it works</h2>
-        </div>
-        <ol className="steps">
-          {STEPS.map((step, index) => (
-            <li key={step.title} className="steps__item">
-              <span className="steps__number">{index + 1}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-                <Link to={step.to} className="steps__link">
-                  Go to page →
-                </Link>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <HowItWorks />
     </PageLayout>
   );
 }

@@ -69,7 +69,7 @@ src/
   context/       AppDataContext (shared lists), ToastContext (messages)
   hooks/         useFormState, useLocationLookup
   utils/         constants, format helpers, validators
-  styles/        variables.css, global.css
+  styles/        variables.css, global.css, illustrations.css
 ```
 
 How the pieces fit:
